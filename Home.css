@@ -310,26 +310,26 @@
 
 @media (max-width: 575px) {
   .u-section-2 .u-sheet-1 {
-    min-height: 1034px;
+    min-height: auto;
   }
 
   .u-section-2 .u-image-1 {
     height: 440px;
-    margin-top: 1px;
-    margin-right: initial;
-    margin-left: initial;
+    margin-top: 20px;
+    margin-right: auto;
+    margin-left: auto;
     width: auto;
   }
 
   .u-section-2 .u-layout-wrap-1 {
-    margin-top: -1033px;
+    margin-top: 30px;
     width: auto;
     margin-right: initial;
     margin-left: initial;
   }
 
   .u-section-2 .u-layout-cell-1 {
-    min-height: 601px;
+    min-height: 0;
   }
 
   .u-section-2 .u-text-1 {
@@ -342,8 +342,8 @@
   }
 
   .u-section-2 .u-social-icons-1 {
-    margin-top: 354px;
-    margin-bottom: -561px;
+    margin-top: 20px;
+    margin-bottom: 40px;
   }
 }
 
