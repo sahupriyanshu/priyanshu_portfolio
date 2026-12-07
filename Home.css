@@ -3562,3 +3562,94 @@
     padding: 5px 18px 7px 16px;
   }
 }
+/* ==========================================================================
+   Resume refresh (Dec 2026): work-experience timeline + skills grid.
+   Replaces the fixed-pixel Nicepage layouts so more content fits.
+   ========================================================================== */
+
+/* ---- Work experience ---- */
+.u-section-4 .u-sheet-1 { min-height: 0; padding-bottom: 90px; }
+.u-section-4 .u-text-2 { margin-bottom: 50px; }
+
+.exp-timeline { position: relative; max-width: 1000px; margin: 0 auto; text-align: left; }
+.exp-item:not(:last-child)::before {
+  content: ""; position: absolute; left: 75px; top: 75px; width: 8px;
+  height: calc(100% + 56px); background: #000; transform: translateX(-50%);
+}
+.exp-item {
+  position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 34px; align-items: start; margin-bottom: 56px;
+}
+.exp-item:last-child { margin-bottom: 0; }
+
+.exp-badge {
+  position: relative; z-index: 1; box-sizing: border-box; width: 150px; height: 150px;
+  border: 8px solid #000; border-radius: 50%; background: #fff center / cover no-repeat;
+  display: flex; align-items: center; justify-content: center;
+}
+.exp-badge-skeps span {
+  font-family: Ubuntu, sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: 2px; color: #db545a;
+}
+.exp-badge-infobench { background-image: url("images/Untitleddesign3.png"); }
+.exp-badge-iocl { background-image: url("images/download4.png"); }
+.exp-badge-parle { background-image: url("images/Untitleddesign4.png"); }
+
+.exp-card {
+  box-sizing: border-box; background: #000; color: #e8e8e8; border: 2px solid #4b4b4b;
+  border-radius: 5px; padding: 18px 28px 24px; box-shadow: 0 0 28px 4px rgba(128, 128, 128, .75);
+}
+.exp-company { margin: 0; font-size: 1.5rem; font-weight: 700; color: #fff; }
+.exp-meta { margin: 4px 0 0; padding-bottom: 12px; font-size: 1rem; color: #b9b9b9; border-bottom: 3px solid #404040; }
+.exp-role { margin-top: 16px; }
+.exp-role + .exp-role { margin-top: 20px; padding-top: 16px; border-top: 1px solid #3a3a3a; }
+.exp-role-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
+.exp-role-title { margin: 0; font-size: 1.15rem; font-weight: 700; color: #fff; }
+.exp-date { font-size: .95rem; font-weight: 600; color: #ee7b81; white-space: nowrap; }
+.exp-list { margin: 10px 0 0; padding: 0; list-style: none; text-align: left; }
+.exp-list li { position: relative; margin: 0 0 7px; padding-left: 20px; font-size: .95rem; line-height: 1.55; }
+.exp-list li::before {
+  content: ""; position: absolute; left: 3px; top: .62em; width: 7px; height: 7px;
+  border-radius: 50%; background: #db545a;
+}
+.exp-card > .exp-list { margin-top: 14px; }
+.exp-card .exp-cert { display: block; width: max-content; margin: 14px 0 0 auto; }
+
+@media (max-width: 767px) {
+  .u-section-4 .u-sheet-1 { padding-bottom: 60px; }
+  .exp-item:not(:last-child)::before { display: none; }
+  .exp-item { grid-template-columns: minmax(0, 1fr); row-gap: 16px; margin-bottom: 40px; }
+  .exp-badge { width: 110px; height: 110px; margin: 0 auto; }
+  .exp-badge-skeps span { font-size: 1.1rem; }
+  .exp-card { padding: 16px 18px 20px; }
+  .exp-role-head { flex-direction: column; gap: 2px; }
+}
+
+/* ---- Skills ---- */
+.u-section-5 .u-sheet-1 { min-height: 0; padding: 50px 0 60px; }
+.u-section-5 .u-group-1 { width: 1097px; max-width: 100%; min-height: 0; margin: 0 auto; }
+.u-section-5 .u-container-layout-1 { padding: 0 20px; }
+.u-section-5 .u-text-1 { margin: 0; text-align: center; }
+
+.skills-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 20px 56px; margin-top: 34px; }
+.skills-title {
+  margin: 0 0 18px; padding-bottom: 10px; text-align: center; text-transform: uppercase;
+  font-size: 1.75rem; font-weight: 700; color: #fff; border-bottom: 3px solid #db545a;
+}
+.skills-group { margin-bottom: 16px; }
+.skills-label { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; color: #fff; }
+.skills-chips, .skills-checks { margin: 0; padding: 0; list-style: none; }
+.skills-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.skills-chips li {
+  padding: 4px 13px; font-size: .95rem; color: #fff; background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px;
+}
+.skills-checks li { position: relative; margin: 0 0 14px; padding-left: 38px; font-size: 1.15rem; color: #fff; line-height: 1.35; }
+.skills-checks li::before {
+  content: "\2713"; position: absolute; left: 0; top: -2px; width: 26px; height: 26px; line-height: 26px;
+  text-align: center; font-size: .95rem; font-weight: 700; color: #fff; background: #db545a; border-radius: 50%;
+}
+
+@media (max-width: 767px) {
+  .u-section-5 .u-sheet-1 { padding: 36px 0 44px; }
+  .skills-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+}
